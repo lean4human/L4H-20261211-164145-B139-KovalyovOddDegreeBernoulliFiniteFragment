@@ -24,6 +24,30 @@
           "value": "本题询问在有序指数域中推出固定奇数阶的伯努利不等式需要哪些泰勒下界，所讨论的模型包括非阿基米德域。"
         }
       },
+      "review": {
+        "boundary_cases": "Oddness excludes degree zero and includes degree one. Both truncations start at zero and include the top index. The strict hypotheses exclude base zero and the exponent equal to the degree. The point with base one is included.",
+        "correspondence": {
+          "conclusion": "The degree-limited generalized binomial sum is at most the field exponential of the exponent times the logarithm of the positive base.",
+          "correspondence": "For a fixed degree the power and rational coefficients are first-order definable in the language of ordered exponential fields. Completeness equates derivability with validity in all models, and a countermodel, if any, can be chosen countable for this language.",
+          "definitions": "The target uses a linearly ordered field with a positive strictly increasing exponential taking addition to multiplication and attaining every positive element. It encodes the Taylor and binomial truncations by the stated finite sums.",
+          "hypotheses": "The bounds hold at every input in the field for each odd natural index at most the fixed odd degree. The base parameter is strictly greater than negative one, and the exponent is strictly greater than the field image of the degree.",
+          "reviewer": "site-review-zVx2OGhzYG0jcDPwnUZdHdXNiuF2jJCp8C461td7Tz0",
+          "scope": "The frozen statement covers the entire finite-fragment question as posed. Kovalyov gives the full-scheme result in the same paper. The fixed Trureturing theorem uses just the bound at the chosen degree and separately characterizes equality.",
+          "source_statement": "In Section Five, Kovalyov asks whether for every fixed odd natural degree the corresponding finite fragment derives the universal generalized Bernoulli inequality in Question Five dot Four."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib for ordered-field data, natural factorials, finite sums, and falling factorial polynomials. The semantic interpretation uses ordinary first-order completeness and the existence of small countermodels in a countable language.",
+        "domains": "The degree and both summation indices are natural numbers. The carrier ranges over ordered fields equipped with the stated exponential, and the universal parameters and logarithm witness are elements of that carrier.",
+        "evidence": {
+          "audit_sha256": "5514885d692342a950c2b9e37f8a6f005eb9057dd35f2088969d019b618bf325",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5cc5b82531d92d8da70a872aa79cb4c0dccd868c8e5637d5c0bd120d60d341f2"
+        },
+        "nonvacuity": "The ordinary real exponential satisfies the exponential field axioms and all odd Taylor lower bounds. Each odd degree admits base parameter zero and exponent one greater than the degree. Positivity gives a logarithm for every admissible base.",
+        "preparer": "site-publication-699e2370965babab06086f7b87103a26fbc10ea8",
+        "reviewer": "site-review-zVx2OGhzYG0jcDPwnUZdHdXNiuF2jJCp8C461td7Tz0",
+        "source_sha256": "fc2688a394436f3768f1e720a4c7f1e4454102ee49fa59a0c5fbd121553dc164",
+        "target_digest": "e5f01eec9a5b9718cd9112f0ee701ccd1b817ec43d6fe5c75d31fc3cca1d7869"
+      },
       "source": {
         "authors": [
           "Konstantin Kovalyov"
@@ -34,7 +58,7 @@
         "revision": "699e2370965babab06086f7b87103a26fbc10ea8",
         "sha256": "fc2688a394436f3768f1e720a4c7f1e4454102ee49fa59a0c5fbd121553dc164"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e5f01eec9a5b9718cd9112f0ee701ccd1b817ec43d6fe5c75d31fc3cca1d7869"
     }
   }
