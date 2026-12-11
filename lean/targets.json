@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-164145-B139-KovalyovOddDegreeBernoulliFiniteFragment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd natural number $n$, does the finite fragment $\\mathsf{T}_2^n$ prove the degree-$n$ generalized Bernoulli inequality?\n$$\n\\mathsf{T}_2^n \\vdash \\forall x>-1\\;\\forall y>n\\;\\left((1+x)^y \\ge \\sum_{k=0}^{n}\\binom{y}{k}x^k\\right).\n$$\nEquivalently, for each odd $n$, does the displayed inequality hold for all such $x$ and $y$ in every model of $\\mathsf{T}_2^n$?",
+          "title": "Kovalyov’s finite-fragment question on the odd-degree Bernoulli inequality",
+          "value": "The question asks how many Taylor lower bounds are needed to derive a fixed odd-degree Bernoulli inequality over ordered exponential fields, including non-Archimedean ones."
+        },
+        "zh": {
+          "statement": "对每个奇自然数 $n$，有限理论片段 $\\mathsf{T}_2^n$ 能否推出 $n$ 阶广义伯努利不等式？\n$$\n\\mathsf{T}_2^n \\vdash \\forall x>-1\\;\\forall y>n\\;\\left((1+x)^y \\ge \\sum_{k=0}^{n}\\binom{y}{k}x^k\\right).\n$$\n等价地，对每个奇数 $n$，在 $\\mathsf{T}_2^n$ 的每个模型中，上述不等式是否对所有满足所列条件的 $x$ 和 $y$ 成立？",
+          "title": "科瓦廖夫关于奇数阶伯努利不等式的有限片段问题",
+          "value": "本题询问在有序指数域中推出固定奇数阶的伯努利不等式需要哪些泰勒下界，所讨论的模型包括非阿基米德域。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Konstantin Kovalyov"
+        ],
+        "locator": "Section Five, Question Five dot Four, following the definition of the finite fragment in the same section.",
+        "path": "README.md",
+        "prior_credit": "Konstantin Kovalyov posed the finite-fragment question in the first version of the preprint and proved the inequality using the full Taylor scheme in Proposition Three dot Twenty-six.",
+        "revision": "699e2370965babab06086f7b87103a26fbc10ea8",
+        "sha256": "fc2688a394436f3768f1e720a4c7f1e4454102ee49fa59a0c5fbd121553dc164"
+      },
+      "state": "preparing",
+      "target_digest": "e5f01eec9a5b9718cd9112f0ee701ccd1b817ec43d6fe5c75d31fc3cca1d7869"
+    }
+  }
 }
