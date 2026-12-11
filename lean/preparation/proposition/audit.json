@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positivity gives the codomain restriction, while the surjectivity premise applies to strictly positive values. Strict increase gives uniqueness of each preimage.",
+      "clause": "ordered-exponential-field",
+      "conclusion": "The premises provide the ordered exponential field in which the finite-fragment implication is evaluated.",
+      "definitions": "The field, linear order and ordered ring structure model the ordered field. Strict monotonicity expresses the order axiom for the exponential.",
+      "dependencies": "Mathlib typeclasses express the ordered field. The exponential data are explicit premises and apply to non-Archimedean ordered fields as well.",
+      "hypotheses": "The four exponential premises give positivity, the addition law, strict increase and surjectivity onto positive elements, as in Definition Two dot Sixteen.",
+      "nonvacuity": "The real ordered field with its ordinary exponential meets all four conditions, so there are carriers and exponentials covered by the assumptions.",
+      "quantifiers": "The carrier and exponential are arbitrary. Positivity and additivity quantify over all field elements, and the preimage condition ranges over every positive element.",
+      "scope_and_credit": "Definition Two dot Sixteen is Kovalyov’s definition. The Lean target directly presents its axioms before imposing the finite Taylor fragment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one is admissible and the chosen degree occurs among the required indices. The constant term of each polynomial comes from zero.",
+      "clause": "odd-degrees-and-finite-taylor-fragment",
+      "conclusion": "The Taylor sum is at most the exponential, so the comparison gives the lower Taylor bounds appearing in the finite theory.",
+      "definitions": "The Taylor polynomial sums the field powers of the input divided by the field images of their factorials. The range with successor bound includes the final index.",
+      "dependencies": "The source uses the Taylor polynomial preceding Definition Two dot Seventeen and the fragment defined in Section Five. The ordered field has characteristic zero for the factorial denominators.",
+      "hypotheses": "The exponential-field premises are followed by oddness of the degree and the family of lower bounds with odd indices through that degree.",
+      "nonvacuity": "The usual real exponential satisfies all of the odd Taylor lower bounds, so restricting the scheme to these finitely many indices leaves a model.",
+      "quantifiers": "For each odd natural degree, the target requires the inequality at every input for every odd natural index at most that degree.",
+      "scope_and_credit": "Kovalyov defined the finite fragment using every odd index through the degree. The later Trureturing proof needs only the bound at the degree itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base is never zero on the stated domain. At base one the logarithm is zero, which follows from positivity, additivity and injectivity.",
+      "clause": "positive-base-power-and-logarithm",
+      "conclusion": "The exponential of the product of the exponent and that preimage is the field power on the right side of the Lean comparison.",
+      "definitions": "The field power in Definition Two dot Eighteen is the exponential of the exponent times the logarithm. The Lean variable for the logarithm satisfies the displayed exponential equation.",
+      "dependencies": "The exponential field axioms supply existence and uniqueness. Definition Two dot Eighteen gives the same formula for every positive base.",
+      "hypotheses": "The strict lower bound on the base parameter makes the base positive. The positive-range and strict monotonicity premises ensure a unique logarithm.",
+      "nonvacuity": "For any admissible base the surjectivity premise supplies a preimage. Universal quantification with the preimage equation therefore evaluates the intended power.",
+      "quantifiers": "The target quantifies over field elements giving the base parameter, the exponent and an exponential preimage of the positive base.",
+      "scope_and_credit": "Kovalyov also defines a total power on nonpositive bases elsewhere in the paper. The strict domain of Question Five dot Four uses only the positive-base branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at index zero is one by the empty product and zero factorial. The sum includes both index zero and the final index.",
+      "clause": "generalized-binomial-coefficients",
+      "conclusion": "Each generalized binomial coefficient is multiplied by the corresponding power of the base parameter and included in the finite sum.",
+      "definitions": "Evaluating the descending Pochhammer polynomial multiplies the successive factors starting at the upper argument. Dividing by the factorial gives the generalized binomial coefficient.",
+      "dependencies": "The numerator uses the falling product of Definition Two dot Thirteen. Mathlib descending Pochhammer polynomials and natural factorials express the same arithmetic.",
+      "hypotheses": "The upper argument exceeds the field image of the degree. Factorial denominators are nonzero in a linearly ordered field.",
+      "nonvacuity": "The coefficient expressions are defined at every admitted exponent, including the field image of the natural number one greater than the degree.",
+      "quantifiers": "The upper argument is any admissible field exponent, and the index of the coefficient ranges over the natural numbers from zero through the fixed degree.",
+      "scope_and_credit": "Kovalyov uses generalized binomial coefficients in the paper. The field-valued upper argument in Question Five dot Four is retained in the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict bounds on the parameters are preserved. The point where the base parameter is zero is in scope and both sides then equal one.",
+      "clause": "universal-bernoulli-inequality",
+      "conclusion": "The paper gives a weak lower bound for the power. Lean writes the same comparison with the sum on the left and the exponential value on the right.",
+      "definitions": "The generalized binomial truncation is the sum from index zero through the degree. The field power uses the exponential of the exponent times the logarithm.",
+      "dependencies": "The conclusion uses the positive-base power of Definition Two dot Eighteen and the falling coefficients of Definition Two dot Thirteen.",
+      "hypotheses": "The base parameter is strictly greater than negative one and the exponent strictly exceeds the natural degree interpreted in the field.",
+      "nonvacuity": "In the real exponential field the finite fragment has models and the two strict inequalities are jointly satisfiable, for example at base one and exponent one greater than the degree.",
+      "quantifiers": "The statement covers every odd natural degree and every pair of field elements satisfying the two strict bounds in each model of its fragment.",
+      "scope_and_credit": "Question Five dot Four is Kovalyov’s original finite-fragment question. The same inequality in Proposition Three dot Twenty-six was derived using the full scheme.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A countermodel can be chosen countable by downward Löwenheim–Skolem for the countable language. It can be represented by a small Lean type, as used in the target.",
+      "clause": "provability-and-model-validity",
+      "conclusion": "By first-order soundness and completeness, validity of the sentence in every model of the fixed fragment is equivalent to its derivability from that fragment.",
+      "definitions": "Each finite Taylor bound and the asserted inequality can be stated in the countable ordered-exponential-field language using a preimage witness for logarithm.",
+      "dependencies": "The derivability reading uses ordinary first-order semantics and completeness as a mathematical correspondence. The Lean statement supplies the universal model assertion.",
+      "hypotheses": "Fix a natural degree with odd parity and assume the exponential field axioms and all finite-fragment bounds for that degree before evaluating the sentence.",
+      "nonvacuity": "The real exponential field is a model of each fragment, and the witness for the logarithm exists for every admitted base in every model.",
+      "quantifiers": "The dependency on the natural degree is external to the first-order entailment, so each fixed odd degree is checked in every model of its own fragment.",
+      "scope_and_credit": "Kovalyov asks for derivability in the finite theory. The Lean model formulation represents that same full question and its scope includes non-Archimedean models.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5cc5b82531d92d8da70a872aa79cb4c0dccd868c8e5637d5c0bd120d60d341f2",
+  "repository": "lean4human/L4H-20261211-164145-B139-KovalyovOddDegreeBernoulliFiniteFragment",
+  "reviewer_operation": "site-review-zVx2OGhzYG0jcDPwnUZdHdXNiuF2jJCp8C461td7Tz0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question is the uniform family, over odd natural degrees, of first-order derivability claims from the finite Taylor fragment. Definitions Two dot Thirteen and Two dot Sixteen through Two dot Eighteen supply the binomial coefficient, exponential field and positive-base power. Section Five gives the finite fragment and the exact restrictions on the field parameters. The six clauses account for those definitions, the full fragment, the strict parameter bounds, the weak inequality and the passage from derivability to validity in all models. For a fixed degree, every countermodel has a countable counterpart in the same countable language, which justifies Lean’s small carrier type. Proposition Three dot Twenty-six uses the full Taylor scheme, as the author explicitly notes before the question.",
+  "source_digest": "fc2688a394436f3768f1e720a4c7f1e4454102ee49fa59a0c5fbd121553dc164",
+  "target_id": "proposition"
+}
