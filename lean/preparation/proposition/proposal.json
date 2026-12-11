@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An exponential field consists of a linearly ordered field $F$ and a strictly increasing map $\\exp:F\\to F$ whose image is exactly the positive elements of $F$ and which satisfies $\\exp(u+v)=\\exp(u)\\exp(v)$ for all $u,v\\in F$.",
+      "id": "ordered-exponential-field",
+      "lean_fragment": "  ∀ (F : Type) [Field F] [LinearOrder F] [IsStrictOrderedRing F]\n    (exp : F → F),\n    (∀ u : F, 0 < exp u) →\n    (∀ u v : F, exp (u + v) = exp u * exp v) →\n    StrictMono exp →\n    (∀ b : F, 0 < b → ∃ z : F, exp z = b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each odd $n$, $\\mathsf{T}_2^n$ adds the following bounds to the exponential-field axioms:\n$$\nE_k(u)=\\sum_{j=0}^{k}\\frac{u^j}{j!},\\qquad\nE_k(u)\\le \\exp(u)\\quad\\text{for all }u\\in F\\text{ and every odd }k\\le n.\n$$",
+      "id": "odd-degrees-and-finite-taylor-fragment",
+      "lean_fragment": "    ∀ (n : ℕ), Odd n →\n      (∀ (k : ℕ), Odd k → k ≤ n → ∀ u : F,\n        Finset.sum (Finset.range (k + 1)) (fun j => u ^ j / (Nat.factorial j : F)) ≤ exp u) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $b>0$, set $b^y=\\exp(y\\log b)$, where $\\log b$ is the unique $z\\in F$ with $\\exp(z)=b$.",
+      "id": "positive-base-power-and-logarithm",
+      "lean_fragment": "      ∀ (x y z : F), -1 < x → (n : F) < y → exp z = 1 + x →\n        Finset.sum (Finset.range (n + 1))\n          (fun k => ((descPochhammer F k).eval y / (Nat.factorial k : F)) * x ^ k) ≤ exp (y * z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $y\\in F$ and $k\\in\\mathbb N$, set\n$$\n\\binom{y}{k}=\\frac{1}{k!}\\prod_{j=0}^{k-1}(y-j),\n$$\nwith the empty product equal to one. In particular, $\\binom{y}{0}=1$. The comparison $y>n$ uses the image of $n$ in $F$.",
+      "id": "generalized-binomial-coefficients",
+      "lean_fragment": "      ∀ (x y z : F), -1 < x → (n : F) < y → exp z = 1 + x →\n        Finset.sum (Finset.range (n + 1))\n          (fun k => ((descPochhammer F k).eval y / (Nat.factorial k : F)) * x ^ k) ≤ exp (y * z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd natural number $n$, does the finite fragment $\\mathsf{T}_2^n$ prove the degree-$n$ generalized Bernoulli inequality?\n$$\n\\mathsf{T}_2^n \\vdash \\forall x>-1\\;\\forall y>n\\;\\left((1+x)^y \\ge \\sum_{k=0}^{n}\\binom{y}{k}x^k\\right).\n$$",
+      "id": "universal-bernoulli-inequality",
+      "lean_fragment": "    ∀ (n : ℕ), Odd n →\n      (∀ (k : ℕ), Odd k → k ≤ n → ∀ u : F,\n        Finset.sum (Finset.range (k + 1)) (fun j => u ^ j / (Nat.factorial j : F)) ≤ exp u) →\n      ∀ (x y z : F), -1 < x → (n : F) < y → exp z = 1 + x →\n        Finset.sum (Finset.range (n + 1))\n          (fun k => ((descPochhammer F k).eval y / (Nat.factorial k : F)) * x ^ k) ≤ exp (y * z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for each odd $n$, does the displayed inequality hold for all such $x$ and $y$ in every model of $\\mathsf{T}_2^n$?",
+      "id": "provability-and-model-validity",
+      "lean_fragment": "  ∀ (F : Type) [Field F] [LinearOrder F] [IsStrictOrderedRing F]\n    (exp : F → F),\n    (∀ u : F, 0 < exp u) →\n    (∀ u v : F, exp (u + v) = exp u * exp v) →\n    StrictMono exp →\n    (∀ b : F, 0 < b → ∃ z : F, exp z = b) →\n    ∀ (n : ℕ), Odd n →\n      (∀ (k : ℕ), Odd k → k ≤ n → ∀ u : F,\n        Finset.sum (Finset.range (k + 1)) (fun j => u ^ j / (Nat.factorial j : F)) ≤ exp u) →\n      ∀ (x y z : F), -1 < x → (n : F) < y → exp z = 1 + x →\n        Finset.sum (Finset.range (n + 1))\n          (fun k => ((descPochhammer F k).eval y / (Nat.factorial k : F)) * x ^ k) ≤ exp (y * z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-699e2370965babab06086f7b87103a26fbc10ea8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the inequality in every model of the finite fragment. It expresses the logarithm of the positive base through its unique exponential preimage and uses finite sums for the Taylor polynomial and the generalized binomial expansion.",
+      "credit": "Konstantin Kovalyov posed the question and derived the full-scheme result in the first version of his preprint. The later Trureturing theorem proves the requested bound using the Taylor lower bound at the given odd degree alone and also characterizes equality.",
+      "motivation": "Kovalyov used the full Taylor axiom scheme to derive the generalized Bernoulli inequality. He asked whether, at each odd degree, the exponential field axioms and the odd Taylor lower bounds through that degree already suffice, including for non-Archimedean models.",
+      "statement": "For every odd natural number $n$, does the finite fragment $\\mathsf{T}_2^n$ prove the degree-$n$ generalized Bernoulli inequality?\n$$\n\\mathsf{T}_2^n \\vdash \\forall x>-1\\;\\forall y>n\\;\\left((1+x)^y \\ge \\sum_{k=0}^{n}\\binom{y}{k}x^k\\right).\n$$\nEquivalently, for each odd $n$, does the displayed inequality hold for all such $x$ and $y$ in every model of $\\mathsf{T}_2^n$?",
+      "title": "Kovalyov’s finite-fragment question on the odd-degree Bernoulli inequality"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述有限片段的每个模型都满足所问不等式。它将正底数的对数表示为指数函数的唯一原像，并以有限和表达泰勒多项式和广义二项式截和。",
+      "credit": "康斯坦丁·科瓦廖夫在预印本第一版提出此问，并证明完整公理模式下的不等式。Trureturing 的后续定理仅用给定奇数阶的泰勒下界证明所问不等式，还刻画了等号成立的情形。",
+      "motivation": "科瓦廖夫用完整的泰勒公理模式推出了广义伯努利不等式。他询问，对于每个奇数阶，只保留指数域公理以及不超过该阶的奇数阶泰勒下界是否已经足够，所考虑的模型也包括非阿基米德指数域。",
+      "statement": "对每个奇自然数 $n$，有限理论片段 $\\mathsf{T}_2^n$ 能否推出 $n$ 阶广义伯努利不等式？\n$$\n\\mathsf{T}_2^n \\vdash \\forall x>-1\\;\\forall y>n\\;\\left((1+x)^y \\ge \\sum_{k=0}^{n}\\binom{y}{k}x^k\\right).\n$$\n等价地，对每个奇数 $n$，在 $\\mathsf{T}_2^n$ 的每个模型中，上述不等式是否对所有满足所列条件的 $x$ 和 $y$ 成立？",
+      "title": "科瓦廖夫关于奇数阶伯努利不等式的有限片段问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-164145-B139-KovalyovOddDegreeBernoulliFiniteFragment",
+  "review_scope": {
+    "boundary_cases": "Oddness excludes degree zero and includes degree one. Both truncations start at zero and include the top index. The strict hypotheses exclude base zero and the exponent equal to the degree. The point with base one is included.",
+    "correspondence": {
+      "conclusion": "The degree-limited generalized binomial sum is at most the field exponential of the exponent times the logarithm of the positive base.",
+      "correspondence": "For a fixed degree the power and rational coefficients are first-order definable in the language of ordered exponential fields. Completeness equates derivability with validity in all models, and a countermodel, if any, can be chosen countable for this language.",
+      "definitions": "The target uses a linearly ordered field with a positive strictly increasing exponential taking addition to multiplication and attaining every positive element. It encodes the Taylor and binomial truncations by the stated finite sums.",
+      "hypotheses": "The bounds hold at every input in the field for each odd natural index at most the fixed odd degree. The base parameter is strictly greater than negative one, and the exponent is strictly greater than the field image of the degree.",
+      "reviewer": "site-review-zVx2OGhzYG0jcDPwnUZdHdXNiuF2jJCp8C461td7Tz0",
+      "scope": "The frozen statement covers the entire finite-fragment question as posed. Kovalyov gives the full-scheme result in the same paper. The fixed Trureturing theorem uses just the bound at the chosen degree and separately characterizes equality.",
+      "source_statement": "In Section Five, Kovalyov asks whether for every fixed odd natural degree the corresponding finite fragment derives the universal generalized Bernoulli inequality in Question Five dot Four."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib for ordered-field data, natural factorials, finite sums, and falling factorial polynomials. The semantic interpretation uses ordinary first-order completeness and the existence of small countermodels in a countable language.",
+    "domains": "The degree and both summation indices are natural numbers. The carrier ranges over ordered fields equipped with the stated exponential, and the universal parameters and logarithm witness are elements of that carrier.",
+    "nonvacuity": "The ordinary real exponential satisfies the exponential field axioms and all odd Taylor lower bounds. Each odd degree admits base parameter zero and exponent one greater than the degree. Positivity gives a logarithm for every admissible base.",
+    "preparer": "site-publication-699e2370965babab06086f7b87103a26fbc10ea8",
+    "reviewer": "site-review-zVx2OGhzYG0jcDPwnUZdHdXNiuF2jJCp8C461td7Tz0",
+    "source_sha256": "fc2688a394436f3768f1e720a4c7f1e4454102ee49fa59a0c5fbd121553dc164",
+    "target_digest": "e5f01eec9a5b9718cd9112f0ee701ccd1b817ec43d6fe5c75d31fc3cca1d7869"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Konstantin Kovalyov"
+    ],
+    "locator": "Section Five, Question Five dot Four, following the definition of the finite fragment in the same section.",
+    "path": "README.md",
+    "prior_credit": "Konstantin Kovalyov posed the finite-fragment question in the first version of the preprint and proved the inequality using the full Taylor scheme in Proposition Three dot Twenty-six.",
+    "revision": "699e2370965babab06086f7b87103a26fbc10ea8",
+    "sha256": "fc2688a394436f3768f1e720a4c7f1e4454102ee49fa59a0c5fbd121553dc164"
+  },
+  "source_digest": "fc2688a394436f3768f1e720a4c7f1e4454102ee49fa59a0c5fbd121553dc164",
+  "sources": {
+    "README.md": {
+      "sha256": "fc2688a394436f3768f1e720a4c7f1e4454102ee49fa59a0c5fbd121553dc164"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [LinearOrder F] [IsStrictOrderedRing F]\n    (exp : F → F),\n    (∀ u : F, 0 < exp u) →\n    (∀ u v : F, exp (u + v) = exp u * exp v) →\n    StrictMono exp →\n    (∀ b : F, 0 < b → ∃ z : F, exp z = b) →\n    ∀ (n : ℕ), Odd n →\n      (∀ (k : ℕ), Odd k → k ≤ n → ∀ u : F,\n        Finset.sum (Finset.range (k + 1)) (fun j => u ^ j / (Nat.factorial j : F)) ≤ exp u) →\n      ∀ (x y z : F), -1 < x → (n : F) < y → exp z = 1 + x →\n        Finset.sum (Finset.range (n + 1))\n          (fun k => ((descPochhammer F k).eval y / (Nat.factorial k : F)) * x ^ k) ≤ exp (y * z)\n",
+    "state": "preparing",
+    "target_digest": "e5f01eec9a5b9718cd9112f0ee701ccd1b817ec43d6fe5c75d31fc3cca1d7869"
+  },
+  "target_id": "proposition"
+}
